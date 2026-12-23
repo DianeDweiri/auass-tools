@@ -1,0 +1,31 @@
+.adm{--gold:#ffe093;--teal:#70f2df;--line:#8fb4ff2e;min-height:100vh;color:#eef4ff;color-scheme:dark;
+ background:radial-gradient(1px 1px at 20px 30px,#fff9,transparent) 0 0/170px 190px,radial-gradient(900px 600px at 85% -10%,#2b1d6b80,transparent),#040b18}
+.adm main{padding-block:48px}
+.adm h1{font-size:30px;font-weight:700}
+.adm input:not([type=checkbox]),.adm textarea,.adm select{width:100%;margin-top:6px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:#0b1530;color:#fff}
+.adm :is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.adm button{cursor:pointer}
+.adm .btn-solid{background:linear-gradient(90deg,var(--teal),#8fd0ff);color:#04131f!important;font-weight:700;border:0;border-radius:10px;padding:11px 22px}
+.adm [role=alert]{color:#ff9d9d}
+.adm li{border-bottom:1px solid var(--line);padding-block:16px;gap:12px}
+.adm li :is(a,button),.adm main>div button{border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#0b1530}
+.adm li button.text-red-600{color:#ff9d9d}
+.adm main:has(input[type=password]){max-width:400px;text-align:center}
+.adm main:has(input[type=password])::before{content:"";display:block;width:180px;height:180px;margin:0 auto 24px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 50px #70f2df40;
+ background:url(/logo.png) center/96px no-repeat,radial-gradient(circle,#fff 0 54px,#040b18 55px 66px,transparent 67px),repeating-conic-gradient(var(--gold) 0 .6deg,transparent .6deg 10deg),#10224a}
+.adm main:has(input[type=password]) label{text-align:start}
+
+/* v2 */
+.adm main:has(input[type=password]){max-width:420px;margin-block:48px;padding:36px 32px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;background:#0a1228;box-shadow:0 24px 60px #0008}
+.adm main:has(input[type=password])::before{display:none}
+.adm main:has(input[type=password]) h1{font-size:24px;margin-bottom:28px}
+.adm main:not(:has(input[type=password])){max-width:960px;margin-block:40px;padding:32px;border:1px solid var(--line);border-radius:18px;background:#0a1228cc}
+.adm main:not(:has(input[type=password]))>div:first-child{padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.adm main>p{margin-top:24px;padding:56px 20px;text-align:center;color:#a9b8d8;border:1px dashed #8fb4ff55;border-radius:14px}
+.adm input[type=file]{padding:32px 20px!important;border:1px dashed var(--teal)!important;cursor:pointer}
+.adm input[type=file]::file-selector-button{margin-inline-end:14px;padding:8px 16px;border:0;border-radius:8px;background:var(--teal);color:#04131f;font-weight:700}
+.adm main:has(input[type=file]){max-width:720px}
+
+/* language */
+html[data-lang=en] .adm main{direction:ltr}
+.adm .lang-btn{display:block;margin-inline-start:auto;margin-inline-end:24px;position:relative;top:16px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:#0b1530}

@@ -59,3 +59,7 @@
 }
 
 .btn-solid { background:var(--accent); color:var(--bg); font-weight:700; }
+
+.l-en{display:none}
+html[data-lang=en] .l-en{display:inline}
+html[data-lang=en] .l-ar{display:none}

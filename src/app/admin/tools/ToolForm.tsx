@@ -1,6 +1,8 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { T, L, Err } from "../lang";
+
+import { startTransition, useActionState } from "react";
 import type { Tool } from "@prisma/client";
 
 type Props = {
@@ -12,7 +14,6 @@ const field = "mt-1 w-full rounded border p-2";
 
 export default function ToolForm({ tool, save }: Props) {
   const [error, action, pending] = useActionState(save, "");
-  const [type, setType] = useState(tool?.type ?? "LINK");
 
   return (
     <form
@@ -22,50 +23,39 @@ export default function ToolForm({ tool, save }: Props) {
         const data = new FormData(e.currentTarget);
         let size = 0;
         data.forEach((v) => { if (v instanceof File) size += v.size; });
-        if (size > 4_000_000) return alert("مجموع حجم الملفات أكبر من 4MB");
+        if (size > 4_000_000) return alert(L("مجموع حجم الملفات أكبر من 4MB", "Files are larger than 4MB in total"));
         startTransition(() => action(data));
       }}
     >
-      <label className="block">العنوان
+      <input type="hidden" name="type" value="HTML" />
+      <label className="block"><T ar="ملف الأداة (HTML)" en="Tool file (HTML)" /> {tool?.html && <T ar="(اتركه فارغاً للإبقاء على الحالي)" en="(leave empty to keep the current file)" />}
+        <input type="file" name="htmlFile" accept=".html,text/html" required={!tool?.html} className={field} />
+      </label>
+      <label className="block"><T ar="العنوان" en="Title" />
         <input name="title" required defaultValue={tool?.title} className={field} />
       </label>
-      <label className="block">الرابط المختصر (بالإنجليزية)
+      <label className="block"><T ar="الرابط المختصر (بالإنجليزية)" en="Short link (English)" />
         <input name="slug" dir="ltr" placeholder="moon-phases" defaultValue={tool?.slug} className={field} />
       </label>
-      <label className="block">التصنيف
+      <label className="block"><T ar="التصنيف" en="Category" />
         <input name="category" required defaultValue={tool?.category} className={field} />
       </label>
-      <label className="block">وصف قصير
+      <label className="block"><T ar="وصف قصير" en="Short description" />
         <textarea name="summary" required rows={2} defaultValue={tool?.summary} className={field} />
       </label>
-      <label className="block">التفاصيل
+      <label className="block"><T ar="التفاصيل" en="Details" />
         <textarea name="details" rows={6} defaultValue={tool?.details} className={field} />
       </label>
-      <label className="block">صورة
+      <label className="block"><T ar="صورة" en="Image" />
         <input type="file" name="image" accept="image/png,image/jpeg,image/webp" className={field} />
       </label>
-      <label className="block">نوع الأداة
-        <select name="type" value={type} onChange={(e) => setType(e.target.value)} className={field}>
-          <option value="LINK">رابط خارجي</option>
-          <option value="HTML">ملف HTML</option>
-        </select>
-      </label>
-      {type === "LINK" ? (
-        <label className="block">رابط الأداة
-          <input name="url" type="url" dir="ltr" defaultValue={tool?.url ?? ""} className={field} />
-        </label>
-      ) : (
-        <label className="block">ملف الأداة {tool?.html && "(اتركه فارغاً للإبقاء على الحالي)"}
-          <input type="file" name="htmlFile" accept=".html,text/html" className={field} />
-        </label>
-      )}
       <label className="flex items-center gap-2">
         <input type="checkbox" name="published" defaultChecked={tool?.published} />
-        منشورة
+        <T ar="منشورة" en="Published" />
       </label>
-      {error && <p role="alert" className="text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-red-600"><Err text={error} /></p>}
       <button disabled={pending} className="rounded btn-solid px-6 py-2 text-white disabled:opacity-50">
-        {pending ? "جارٍ الحفظ..." : "حفظ"}
+        {pending ? <T ar="جارٍ الحفظ..." en="Saving..." /> : <T ar="حفظ" en="Save" />}
       </button>
     </form>
   );
