@@ -175,4 +175,4 @@ function choose(p){const on=p&&p.getAttribute('aria-pressed')!=='true';for(const
 for(const p of picks){p.onclick=()=>choose(p);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(p)}}}
 sky.addEventListener('click',e=>{if(!e.target.closest('.pick,.motion'))choose(null)});
 sky.addEventListener('keydown',e=>{if(e.key==='Escape'){choose(null);e.target.blur()}});
-})();</script><script src="/i18n.js"></script></body></html>
+})();</script><script src="/i18n.js"></script><script src="/tools.js" defer></script></body></html>
