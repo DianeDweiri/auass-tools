@@ -1,3 +1,4 @@
+import FullscreenButton from "./FullscreenButton";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 
@@ -16,6 +17,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       {tool.type === "LINK" && tool.url && (
         <a href={tool.url} target="_blank" rel="noopener noreferrer" className="btn">افتح الأداة</a>
       )}
+      {tool.type === "HTML" && tool.html && <FullscreenButton />}
       {tool.type === "HTML" && tool.html && (
         <iframe title={tool.title} srcDoc={tool.html} sandbox="allow-scripts"
           className="mt-4 h-[75vh] w-full rounded-lg border bg-white" />
