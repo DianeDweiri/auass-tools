@@ -3,6 +3,7 @@
 import { T, L, Err } from "../lang";
 
 import { startTransition, useActionState } from "react";
+import { uploadPart } from "./actions";
 import type { Tool } from "@prisma/client";
 
 type Props = {
@@ -18,9 +19,31 @@ export default function ToolForm({ tool, save }: Props) {
   return (
     <form
       className="space-y-4"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        const button = e.currentTarget.querySelector<HTMLButtonElement>("button:not([type])");
+        const file = data.get("htmlFile") as File | null;
+        data.delete("htmlFile");
+        if (file?.size) {
+          if (file.size > 7_340_032) return alert(L("ملف HTML أكبر من 7MB", "HTML file is larger than 7MB"));
+          const key = crypto.randomUUID();
+          const size = 2_000_000;
+          const parts = Math.ceil(file.size / size);
+          if (button) button.disabled = true;
+          try {
+            for (let i = 0; i < parts; i++) {
+              const part = new FormData();
+              part.set("part", file.slice(i * size, (i + 1) * size));
+              await uploadPart(key, i, part);
+            }
+          } catch {
+            return alert(L("فشل رفع الملف، حاول مرة أخرى", "Upload failed, try again"));
+          } finally {
+            if (button) button.disabled = false;
+          }
+          data.set("htmlKey", key);
+        }
         let size = 0;
         data.forEach((v) => { if (v instanceof File) size += v.size; });
         if (size > 4_000_000) return alert(L("مجموع حجم الملفات أكبر من 4MB", "Files are larger than 4MB in total"));

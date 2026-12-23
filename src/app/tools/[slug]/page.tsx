@@ -19,7 +19,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       )}
       {tool.type === "HTML" && tool.html && <FullscreenButton />}
       {tool.type === "HTML" && tool.html && (
-        <iframe title={tool.title} srcDoc={tool.html} sandbox="allow-scripts"
+        <iframe title={tool.title} src={`/tools/${tool.slug}/raw`} sandbox="allow-scripts"
           className="mt-4 h-[75vh] w-full rounded-lg border bg-white" />
       )}
       {tool.imageUrl && tool.type === "LINK" && (

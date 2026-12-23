@@ -9,6 +9,7 @@ const EN: Record<string, string> = {
   "أدخل رابطاً يبدأ بـ https://": "Enter a link that starts with https://",
   "ملف HTML أكبر من 3MB": "HTML file is larger than 3MB",
   "ارفع ملف HTML": "Upload an HTML file",
+  "ملف HTML أكبر من 7MB": "HTML file is larger than 7MB",
   "الصورة يجب أن تكون PNG أو JPG أو WEBP": "Image must be PNG, JPG or WEBP",
   "الصورة أكبر من 1MB": "Image is larger than 1MB",
   "الرابط المختصر مستخدم لأداة أخرى": "Short link is used by another tool",

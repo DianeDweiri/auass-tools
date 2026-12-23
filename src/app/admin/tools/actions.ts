@@ -16,6 +16,14 @@ async function removeImage(url?: string | null) {
   if (url) await db.image.deleteMany({ where: { name: url.split("/").pop()! } });
 }
 
+export async function uploadPart(key: string, index: number, form: FormData) {
+  await requireAdmin();
+  const part = form.get("part") as Blob;
+  if (!/^[a-f0-9-]{36}$/.test(key) || index < 0 || index > 3 || part.size > 2_000_000) throw new Error("bad part");
+  if (index === 0) await db.image.deleteMany({ where: { name: { startsWith: "chunk-" } } });
+  await db.image.create({ data: { name: `chunk-${key}-${index}`, data: new Uint8Array(await part.arrayBuffer()) } });
+}
+
 export async function saveTool(id: string | null, _: string, form: FormData) {
   await requireAdmin();
   const text = (k: string) => String(form.get(k) ?? "").trim();
@@ -36,11 +44,15 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
   if (type === "LINK" && !/^https?:\/\//i.test(url)) return "أدخل رابطاً يبدأ بـ https://";
 
   let html = old?.html ?? null;
-  const htmlFile = form.get("htmlFile") as File | null;
+  const key = text("htmlKey");
   if (type === "HTML") {
-    if (htmlFile?.size) {
-      if (htmlFile.size > 3_000_000) return "ملف HTML أكبر من 3MB";
-      html = await htmlFile.text();
+    if (/^[a-f0-9-]{36}$/.test(key)) {
+      const where = { name: { startsWith: `chunk-${key}-` } };
+      const parts = await db.image.findMany({ where, orderBy: { name: "asc" } });
+      const whole = Buffer.concat(parts.map((p) => Buffer.from(p.data)));
+      await db.image.deleteMany({ where });
+      if (whole.length > 7_340_032) return "ملف HTML أكبر من 7MB";
+      if (whole.length) html = whole.toString("utf8");
     }
     if (!html) return "ارفع ملف HTML";
   }
