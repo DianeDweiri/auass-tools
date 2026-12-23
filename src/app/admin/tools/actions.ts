@@ -1,14 +1,11 @@
 "use server";
 
 import { randomUUID } from "crypto";
-import { mkdir, unlink, writeFile } from "fs/promises";
-import path from "path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-const DIR = path.join(process.cwd(), "uploads");
 const IMAGES: Record<string, string> = {
   "image/png": "png",
   "image/jpeg": "jpg",
@@ -16,7 +13,7 @@ const IMAGES: Record<string, string> = {
 };
 
 async function removeImage(url?: string | null) {
-  if (url) await unlink(path.join(DIR, path.basename(url))).catch(() => {});
+  if (url) await db.image.deleteMany({ where: { name: url.split("/").pop()! } });
 }
 
 export async function saveTool(id: string | null, _: string, form: FormData) {
@@ -42,7 +39,7 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
   const htmlFile = form.get("htmlFile") as File | null;
   if (type === "HTML") {
     if (htmlFile?.size) {
-      if (htmlFile.size > 1_000_000) return "ملف HTML أكبر من 1MB";
+      if (htmlFile.size > 3_000_000) return "ملف HTML أكبر من 3MB";
       html = await htmlFile.text();
     }
     if (!html) return "ارفع ملف HTML";
@@ -51,7 +48,7 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
   const image = form.get("image") as File | null;
   if (image?.size) {
     if (!IMAGES[image.type]) return "الصورة يجب أن تكون PNG أو JPG أو WEBP";
-    if (image.size > 1_500_000) return "الصورة أكبر من 1.5MB";
+    if (image.size > 1_000_000) return "الصورة أكبر من 1MB";
   }
 
   if (await db.tool.findFirst({ where: { slug, NOT: { id: id ?? "" } } })) {
@@ -61,8 +58,7 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
   let imageUrl = old?.imageUrl ?? null;
   if (image?.size) {
     const name = `${randomUUID()}.${IMAGES[image.type]}`;
-    await mkdir(DIR, { recursive: true });
-    await writeFile(path.join(DIR, name), Buffer.from(await image.arrayBuffer()));
+    await db.image.create({ data: { name, data: new Uint8Array(await image.arrayBuffer()) } });
     imageUrl = `/uploads/${name}`;
   }
 

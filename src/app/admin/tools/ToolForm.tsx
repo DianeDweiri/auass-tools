@@ -20,6 +20,9 @@ export default function ToolForm({ tool, save }: Props) {
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        let size = 0;
+        data.forEach((v) => { if (v instanceof File) size += v.size; });
+        if (size > 4_000_000) return alert("مجموع حجم الملفات أكبر من 4MB");
         startTransition(() => action(data));
       }}
     >

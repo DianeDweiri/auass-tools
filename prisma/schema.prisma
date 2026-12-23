@@ -8,6 +8,11 @@ datasource db {
   directUrl = env("AUASS_DATABASE_URL_UNPOOLED")
 }
 
+model Image {
+  name String @id
+  data Bytes
+}
+
 model Tool {
   id        String   @id @default(cuid())
   slug      String   @unique

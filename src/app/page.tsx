@@ -41,6 +41,10 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="bg-[#071020] py-8">
+        <img src="/arab-zodiac.svg" alt="الوطن العربي داخل دائرة البروج" className="mx-auto w-full max-w-2xl" />
+      </section>
+
       <section id="about" className="wrap band split">
         <h2 className="title">نحو ريادة علمية عربية في عصر الفضاء والتقنية المتقدمة</h2>
         <div className="space-y-4 text-lg">
