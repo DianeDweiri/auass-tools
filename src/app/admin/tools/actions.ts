@@ -19,9 +19,9 @@ async function removeImage(url?: string | null) {
 export async function uploadPart(key: string, index: number, form: FormData) {
   await requireAdmin();
   const part = form.get("part") as Blob;
-  if (!/^[a-f0-9-]{36}$/.test(key) || index < 0 || index > 3 || part.size > 2_000_000) throw new Error("bad part");
+  if (!/^[a-f0-9-]{36}$/.test(key) || index < 0 || index > 16 || part.size > 2_000_000) throw new Error("bad part");
   if (index === 0) await db.image.deleteMany({ where: { name: { startsWith: "chunk-" } } });
-  await db.image.create({ data: { name: `chunk-${key}-${index}`, data: new Uint8Array(await part.arrayBuffer()) } });
+  await db.image.create({ data: { name: `chunk-${key}-${String(index).padStart(2, "0")}`, data: new Uint8Array(await part.arrayBuffer()) } });
 }
 
 export async function saveTool(id: string | null, _: string, form: FormData) {
@@ -51,7 +51,7 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
       const parts = await db.image.findMany({ where, orderBy: { name: "asc" } });
       const whole = Buffer.concat(parts.map((p) => Buffer.from(p.data)));
       await db.image.deleteMany({ where });
-      if (whole.length > 7_340_032) return "ملف HTML أكبر من 7MB";
+      if (whole.length > 32_505_856) return "ملف HTML أكبر من 31MB";
       if (whole.length) html = whole.toString("utf8");
     }
     if (!html) return "ارفع ملف HTML";

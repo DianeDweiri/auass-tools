@@ -26,7 +26,7 @@ export default function ToolForm({ tool, save }: Props) {
         const file = data.get("htmlFile") as File | null;
         data.delete("htmlFile");
         if (file?.size) {
-          if (file.size > 7_340_032) return alert(L("ملف HTML أكبر من 7MB", "HTML file is larger than 7MB"));
+          if (file.size > 32_505_856) return alert(L("ملف HTML أكبر من 31MB", "HTML file is larger than 31MB"));
           const key = crypto.randomUUID();
           const size = 2_000_000;
           const parts = Math.ceil(file.size / size);
