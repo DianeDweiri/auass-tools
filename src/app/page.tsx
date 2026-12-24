@@ -1,3 +1,4 @@
+import { T } from "./admin/lang";
 import { db } from "@/lib/db";
 import ToolGrid from "./ToolGrid";
 
@@ -76,15 +77,40 @@ export default async function Home() {
 
       <section id="team" className="alt band">
         <div className="wrap">
-          <h2 className="title">القائمون على العمل</h2>
+          <h2 className="title"><T ar="القائمون على العمل" en="Project Team" /></h2>
+          <p className="mb-6 text-lg"><T ar="الاتحاد العربي لعلوم الفضاء والفلك: نحو ريادة علمية عربية في عصر الفضاء والتقنية المتقدمة" en="The Arab Union for Astronomy and Space Sciences: Toward Arab Scientific Leadership in the Era of Space and Advanced Technology" /></p>
           <div className="fields">
             <div className="field">
-              <h3 className="text-xl">الدكتور المهندس عوني الخصاونة</h3>
-              <p>الأمين العام للاتحاد العربي لعلوم الفضاء والفلك</p>
+              <h3 className="text-xl"><T ar="الأستاذ الدكتور حميد مجول النعيمي" en="Prof. Dr. Hamid M. K. Al-Naimiy" /></h3>
+              <p><T ar="رئيس الاتحاد العربي لعلوم الفضاء والفلك" en="President, Arab Union for Astronomy and Space Sciences" /></p>
             </div>
             <div className="field">
-              <h3 className="text-xl">عمر الباز</h3>
-              <p>رئيس اللجنة. فيزيائي ومبرمج</p>
+              <h3 className="text-xl"><T ar="الدكتور المهندس عوني الخصاونة" en="Dr. Eng. Awni Al-Khasawneh" /></h3>
+              <p><T ar="الأمين العام للاتحاد العربي لعلوم الفضاء والفلك" en="Secretary General, Arab Union for Astronomy and Space Sciences" /></p>
+            </div>
+            <div className="field">
+              <h3 className="text-xl"><T ar="الأستاذ الدكتور مشهور الوردات" en="Prof. Dr. Mashhoor Al-Wardat" /></h3>
+              <p><T ar="الاتحاد العربي لعلوم الفضاء والفلك، مجمع الشارقة لعلوم الفلك والفضاء" en="AUASS; Sharjah Academy for Astronomy, Space Sciences and Technology" /></p>
+            </div>
+            <div className="field">
+              <h3 className="text-xl"><T ar="ديان الدويري" en="Diane Dweiri" /></h3>
+              <p><T ar="الاتحاد العربي لعلوم الفضاء والفلك" en="AUASS" /></p>
+            </div>
+            <div className="field">
+              <h3 className="text-xl"><T ar="الدكتورة ديالا طنينة" en="Dr. Diala Tanineh" /></h3>
+              <p><T ar="الاتحاد العربي لعلوم الفضاء والفلك" en="AUASS" /></p>
+            </div>
+            <div className="field">
+              <h3 className="text-xl"><T ar="المهندس أسامة فتحي" en="Eng. Osama Fathi" /></h3>
+              <p><T ar="عضو الاتحاد ورئيس جمعية مصر لعلوم الفلك" en="AUASS Member; President, Egypt Astronomy Society" /></p>
+            </div>
+            <div className="field">
+              <h3 className="text-xl"><T ar="الدكتور صالح الشيذاني" en="Dr. Saleh Al Shidhani" /></h3>
+              <p><T ar="الاتحاد العربي لعلوم الفضاء والفلك" en="AUASS" /></p>
+            </div>
+            <div className="field">
+              <h3 className="text-xl"><T ar="عمر الباز" en="Omar Al-Baz" /></h3>
+              <p><T ar="رئيس اللجنة. فيزيائي ومبرمج" en="Committee Chair. Physicist and programmer" /></p>
             </div>
           </div>
         </div>
