@@ -89,6 +89,10 @@ export default async function Home() {
               <p><T ar="الأمين العام للاتحاد العربي لعلوم الفضاء والفلك" en="Secretary General, Arab Union for Astronomy and Space Sciences" /></p>
             </div>
             <div className="field">
+              <h3 className="text-xl"><T ar="عمر الباز" en="Omar Al-Baz" /></h3>
+              <p><T ar="رئيس اللجنة. فيزيائي ومبرمج" en="Committee Chair. Physicist and programmer" /></p>
+            </div>
+            <div className="field">
               <h3 className="text-xl"><T ar="الأستاذ الدكتور مشهور الوردات" en="Prof. Dr. Mashhoor Al-Wardat" /></h3>
               <p><T ar="الاتحاد العربي لعلوم الفضاء والفلك، مجمع الشارقة لعلوم الفلك والفضاء" en="AUASS; Sharjah Academy for Astronomy, Space Sciences and Technology" /></p>
             </div>
@@ -107,10 +111,6 @@ export default async function Home() {
             <div className="field">
               <h3 className="text-xl"><T ar="الدكتور صالح الشيذاني" en="Dr. Saleh Al Shidhani" /></h3>
               <p><T ar="الاتحاد العربي لعلوم الفضاء والفلك" en="AUASS" /></p>
-            </div>
-            <div className="field">
-              <h3 className="text-xl"><T ar="عمر الباز" en="Omar Al-Baz" /></h3>
-              <p><T ar="رئيس اللجنة. فيزيائي ومبرمج" en="Committee Chair. Physicist and programmer" /></p>
             </div>
           </div>
         </div>
