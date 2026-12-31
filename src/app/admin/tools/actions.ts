@@ -63,7 +63,7 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
     if (image.size > 1_000_000) return "الصورة أكبر من 1MB";
   }
 
-  if (await db.tool.findFirst({ where: { slug, NOT: { id: id ?? "" } } })) {
+  if (await db.tool.findFirst({ where: { slug, NOT: { id: id ?? "" } }, select: { id: true } })) {
     return "الرابط المختصر مستخدم لأداة أخرى";
   }
 
@@ -82,8 +82,8 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
     published: form.get("published") === "on",
   };
 
-  if (id) await db.tool.update({ where: { id }, data });
-  else await db.tool.create({ data });
+  if (id) await db.tool.update({ where: { id }, data, select: { id: true } });
+  else await db.tool.create({ data, select: { id: true } });
 
   if (image?.size) await removeImage(old?.imageUrl);
   revalidatePath("/", "layout");
@@ -92,14 +92,14 @@ export async function saveTool(id: string | null, _: string, form: FormData) {
 
 export async function togglePublish(id: string) {
   await requireAdmin();
-  const tool = await db.tool.findUnique({ where: { id } });
-  if (tool) await db.tool.update({ where: { id }, data: { published: !tool.published } });
+  const tool = await db.tool.findUnique({ where: { id }, select: { published: true } });
+  if (tool) await db.tool.update({ where: { id }, data: { published: !tool.published }, select: { id: true } });
   revalidatePath("/", "layout");
 }
 
 export async function deleteTool(id: string) {
   await requireAdmin();
-  const tool = await db.tool.delete({ where: { id } });
+  const tool = await db.tool.delete({ where: { id }, select: { imageUrl: true } });
   await removeImage(tool.imageUrl);
   revalidatePath("/", "layout");
 }

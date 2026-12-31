@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const tool = await db.tool.findFirst({ where: { slug, published: true } });
+  const tool = await db.tool.findFirst({ where: { slug, published: true }, omit: { html: true } });
   if (!tool) notFound();
 
   return (
@@ -17,8 +17,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       {tool.type === "LINK" && tool.url && (
         <a href={tool.url} target="_blank" rel="noopener noreferrer" className="btn">افتح الأداة</a>
       )}
-      {tool.type === "HTML" && tool.html && <FullscreenButton />}
-      {tool.type === "HTML" && tool.html && (
+      {tool.type === "HTML" && <FullscreenButton />}
+      {tool.type === "HTML" && (
         <iframe title={tool.title} src={`/tools/${tool.slug}/raw`} sandbox="allow-scripts"
           className="mt-4 h-[75vh] w-full rounded-lg border bg-white" />
       )}

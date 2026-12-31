@@ -9,7 +9,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ name: stri
     if (!file) return new Response(null, { status: 404 });
     const ext = name.split(".")[1];
     return new Response(new Uint8Array(file.data), {
-      headers: { "Content-Type": `image/${ext === "jpg" ? "jpeg" : ext}` },
+      headers: { "Content-Type": `image/${ext === "jpg" ? "jpeg" : ext}`, "Cache-Control": "public, max-age=31536000, immutable" },
     });
   } catch {
     return new Response(null, { status: 404 });

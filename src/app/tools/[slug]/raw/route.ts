@@ -20,6 +20,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
       "Content-Type": "text/html; charset=utf-8",
       "Content-Security-Policy": "sandbox allow-scripts",
       "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=300, s-maxage=3600",
     },
   });
 }

@@ -8,7 +8,7 @@ import DeleteButton from "./tools/DeleteButton";
 
 export default async function AdminPage() {
   await requireAdmin();
-  const tools = await db.tool.findMany({ orderBy: { createdAt: "desc" } });
+  const tools = await db.tool.findMany({ omit: { html: true }, orderBy: { createdAt: "desc" } });
 
   return (
     <main dir="rtl" className="mx-auto max-w-4xl px-4 py-10">
